@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-AZXpq9Q7jksltDUGsZxIntnokAzQnMwNRVpGsh5txMk=' 'sha256-fSRkkEc2kdYCDTRl09jUccRYcyivvUQwMvRRarHJVVo=' https://gc.zgo.at/count.v5.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://raw.githubusercontent.com/elgatolive/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Clipes links</title>
 <meta name="description" content="Clipes do gatão. Lives na Kick e no YouTube.">
@@ -143,6 +144,6 @@ const ordem=on=>{if(Date.now()-toque<3000)return;const [a,b]=on?[grupo,jogo]:[jo
 const ver=()=>{if(document.hidden)return;kick().catch(()=>false).then(v=>{mostra('kick',v);ordem(v)});youtube().catch(()=>false).then(v=>mostra('youtube',v))};
 ver();setInterval(ver,60000);document.addEventListener('visibilitychange',ver);
 }</script>
-<script data-goatcounter="https://victorelclipes.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://victorelclipes.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
