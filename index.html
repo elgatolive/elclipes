@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Clipes links</title>
+<meta name="description" content="Clipes do gatão. Lives na Kick e no YouTube.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Clipes">
+<meta property="og:description" content="Clipes do gatão. Lives na Kick e no YouTube.">
+<meta property="og:url" content="https://victorgabrielyz-zyz.github.io/elclipes/">
+<meta property="og:image" content="https://victorgabrielyz-zyz.github.io/elclipes/previa.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="perfil.jpg">
 <meta name="claude:search" content="Página de links do El Clipes, no estilo Linktree (link na bio). Três botões grandes levam às lives do El Gato na Kick, ao canal no YouTube e ao jogo Repique (+18). Visual de Natal animado, com uma rua americana realista coberta de neve ao fundo, neve caindo, pisca-pisca e um gato em chamas de touca de Natal e o letreiro Mr. Claude no topo.">
 <style>
 :root{color-scheme:dark;--bg:#050b1c;--ink:#fff;--card:#c4172c;--hot:#fff}
@@ -76,7 +85,7 @@ footer{margin-top:22px;font-size:14px}
 </div>
 <a href="https://www.youtube.com/@RodrigoF" target="_blank" rel="noopener"><img class="logo" src="youtube.svg" width="52" height="52" alt="" style="background:#fff"><div><b>Canal no YouTube</b><span class="off">Vídeos do El Gato</span><span class="vivo" id="vivo-youtube" hidden><i></i>AO VIVO AGORA</span><small>Live só nas 3 primeiras horas. Depois, só na Kick.</small></div><svg class="seta" viewBox="0 0 22 22" aria-hidden="true"><path d="m8 4 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="neve" viewBox="0 0 480 24" preserveAspectRatio="none" aria-hidden="true"><path d="M30 9 Q30 1 46 1 H462 Q472 1 472 9 q-14 12 -27 0 q-12 18 -25 0 q-10 15 -19 0 q-11 14 -22 0 q-11 6 -22 0 q-8 4 -17 0 q-8 8 -17 0 q-10 18 -20 0 q-8 16 -17 0 q-16 18 -31 0 q-12 12 -23 0 q-8 6 -17 0 q-16 10 -32 0 q-14 9 -29 0 q-16 9 -31 0 q-12 15 -23 0 q-14 15 -29 0 q-8 9 -17 0 L30 9z" fill="#fff"/></svg></a>
 </nav>
-<footer>Página do El Clipes</footer>
+<footer>Página de fã, não oficial</footer>
 <style>nav a{padding-top:20px}nav a b{text-wrap:balance}nav .pub b{font-size:17px}nav .seta{width:18px;margin-left:-6px}nav a{box-shadow:0 10px 30px #ff1f3d59,inset 0 0 0 1px #ffffff38}
 nav .vd{background:linear-gradient(160deg,#12c463b8,#04934ab0 55%,#046234a8);box-shadow:0 10px 30px #0fd46b4d,inset 0 0 0 1px #ffffff38}
 nav .pub{box-shadow:0 10px 34px #ffae0066,inset 0 0 0 1px #ffffff59}
@@ -126,7 +135,12 @@ const kick=()=>json('https://kick.com/api/v2/channels/elgatowin').then(d=>!!d.li
 const dono=location.hostname.split('.')[0],repo=location.pathname.split('/')[1]||location.hostname;
 const st=location.hostname.endsWith('.github.io')?`https://raw.githubusercontent.com/${dono}/${repo}/main/status.json`:'status.json';
 const youtube=()=>json(st).then(d=>d.youtube===true&&Date.now()-Date.parse(d.desde)<12*36e5);
-const ver=()=>{if(document.hidden)return;kick().catch(()=>false).then(v=>mostra('kick',v));youtube().catch(()=>false).then(v=>mostra('youtube',v))};
+// Com live na Kick, o botao dela sobe para o topo; sem live, a Repique volta a ser a primeira.
+// Nao troca de lugar logo depois de um toque, para ninguem clicar no botao errado.
+let toque=0;addEventListener('pointerdown',()=>toque=Date.now(),true);
+const nav=document.querySelector('nav'),jogo=nav.querySelector('.pub'),grupo=nav.querySelector('.grupo');
+const ordem=on=>{if(Date.now()-toque<3000)return;const [a,b]=on?[grupo,jogo]:[jogo,grupo];if(nav.firstElementChild!==a)nav.insertBefore(a,b)};
+const ver=()=>{if(document.hidden)return;kick().catch(()=>false).then(v=>{mostra('kick',v);ordem(v)});youtube().catch(()=>false).then(v=>mostra('youtube',v))};
 ver();setInterval(ver,60000);document.addEventListener('visibilitychange',ver);
 }</script>
 </body>
