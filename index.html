@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-OLJgCt6dCKM7tWgzJTjv9MjNhh0I5GnCQSJxNXJTMF0=' 'sha256-/U6ZJPTzrCj1xEUayG67fnliFYm5xl3qpSiy8q5K9Sw=' https://gc.zgo.at/count.v5.js; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-OLJgCt6dCKM7tWgzJTjv9MjNhh0I5GnCQSJxNXJTMF0=' 'sha256-7VwDeGLl7nLMvs6y3M2ZqpUZkWUBWk/tSBKpyOlqL3o=' https://gc.zgo.at/count.v5.js; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Clipes links</title>
 <meta name="description" content="Lives na Kick e no YouTube.">
@@ -62,7 +62,7 @@ h1+style+#ano,#ano{display:flex;justify-content:center;align-items:baseline;gap:
 #ate{opacity:.8}
 #ano.feliz{font-size:24px;font-weight:900;line-height:1}#ano.feliz #ate{opacity:1}
 .fundo{background:#0a0d18}
-.fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.fundo video,.fundo .ceu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 </style>
 
 <style>
@@ -133,10 +133,20 @@ const ver=()=>{if(document.hidden)return;kick().catch(()=>false).then(v=>mostra(
 ver();setInterval(ver,60000);document.addEventListener('visibilitychange',ver);
 }</script>
 <script>{
-// video de fundo em 60 quadros por segundo; se o celular bloquear o inicio automatico, comeca no primeiro toque
-const $=i=>document.getElementById(i),v=$('ceu');v.muted=true;
-const toca=()=>{if(!document.hidden&&v.paused)v.play().catch(()=>{})};
-toca();document.addEventListener('visibilitychange',toca);addEventListener('touchend',toca,{passive:true});addEventListener('click',toca);
+// Video de fundo. Alguns navegadores (dentro do TikTok, Modo Pouca Energia) bloqueiam o inicio automatico:
+// nesse caso o mesmo video entra como imagem animada, que o iPhone toca sozinho.
+const $=i=>document.getElementById(i),v=$('ceu');v.muted=true;v.defaultMuted=true;v.setAttribute('webkit-playsinline','');
+let img=null,leve=false,andou=false,ult=-1,parado=0;
+const comoImagem=()=>{if(img||andou)return;img=new Image();img.alt='';img.className='ceu';img.onerror=()=>{img.remove()};img.src='fogos-leve.mp4';v.parentNode.appendChild(img)};
+const toca=()=>{if(document.hidden)return;const p=v.play();if(p)p.catch(e=>{if(e&&e.name==='NotAllowedError')comoImagem()})};
+const maisLeve=()=>{if(leve)return;leve=true;v.src='fogos-leve.mp4';v.load();toca()};
+v.addEventListener('timeupdate',()=>{if(v.currentTime>.15&&!v.paused){andou=true;if(img){img.remove();img=null}}});
+toca();v.addEventListener('canplay',()=>{if(v.paused)toca()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){parado=0;toca()}});addEventListener('pageshow',toca);
+for(const e of ['touchend','click'])addEventListener(e,()=>{if(v.paused)toca()},{passive:true});
+// vigia: se em alguns segundos nada se mexer, troca pelo arquivo leve; se ainda assim nao tocar, usa a imagem animada
+setInterval(()=>{if(document.hidden)return;if(v.currentTime!==ult){ult=v.currentTime;parado=0;return}
+ parado++;if(parado===3){if(leve){andou=false;comoImagem()}else maisLeve()}else if(parado===7){andou=false;comoImagem()}else if(v.paused)toca()},1000);
 // contagem discreta ate a virada, no horario do celular da pessoa
 const ano=$('ano'),fal=$('falta'),ate=$('ate'),alvo=new Date(new Date().getFullYear()+1,0,1),nome=alvo.getFullYear();
 const feliz=a=>{fal.textContent='';ate.textContent='Feliz '+a;ano.className='feliz'};
