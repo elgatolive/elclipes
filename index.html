@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-AZXpq9Q7jksltDUGsZxIntnokAzQnMwNRVpGsh5txMk=' 'sha256-OLJgCt6dCKM7tWgzJTjv9MjNhh0I5GnCQSJxNXJTMF0=' https://gc.zgo.at/count.v5.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-OLJgCt6dCKM7tWgzJTjv9MjNhh0I5GnCQSJxNXJTMF0=' 'sha256-/U6ZJPTzrCj1xEUayG67fnliFYm5xl3qpSiy8q5K9Sw=' https://gc.zgo.at/count.v5.js; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Clipes links</title>
 <meta name="description" content="Lives na Kick e no YouTube.">
@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="perfil.jpg">
-<meta name="claude:search" content="Página de links do El Clipes, no estilo Linktree (link na bio). Três botões grandes levam às lives do EL GATO na Kick, ao canal no YouTube e ao jogo Repique (+18). Visual de Natal animado, com uma rua americana realista coberta de neve ao fundo, neve caindo, pisca-pisca e um gato em chamas de touca de Natal e o letreiro Mr. Claude no topo.">
+<meta name="claude:search" content="Página de links do El Clipes, no estilo Linktree (link na bio). Três botões grandes levam às lives do EL GATO na Kick, ao canal no YouTube e ao jogo Repique (+18). Visual de Ano Novo animado, com céu estrelado, uma orla de cidade e o mar, vídeo de fogos realistas subindo e estourando, contagem discreta e um gato em chamas de chapéu de festa e o letreiro Mr. Claude no topo.">
 <style>
 :root{color-scheme:dark;--bg:#050b1c;--ink:#fff;--card:#c4172c;--hot:#fff}
 *{box-sizing:border-box;min-width:0}
@@ -27,15 +27,10 @@ main{max-width:480px;margin:auto;padding:20px 16px 40px;text-align:center;positi
 <body>
 <style>
 .fundo{position:fixed;inset:0;z-index:0;overflow:hidden}
-.fundo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(#03081666,#03081600 35%,#03081680)}
+.fundo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 h1,main>p,footer{text-shadow:0 2px 10px #0a1424,0 0 3px #0a1424}
 </style>
-<div class="fundo" aria-hidden="true"><img src="fundo-noite.jpg" width="1152" height="2048" alt=""></div>
-<div class="lights"></div>
-<div class="lights luz l0"></div>
-<div class="lights luz l1"></div>
-<div class="lights luz l2"></div>
+<div class="fundo" aria-hidden="true"><video id="ceu" src="fogos.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></div>
 <main>
 <style>
 .lights{position:absolute;z-index:1;top:0;left:0;width:100%;height:120px;pointer-events:none;background:url(luz-base.webp) 50% 0/430px 120px repeat-x}
@@ -50,16 +45,26 @@ h1,main>p,footer{text-shadow:0 2px 10px #0a1424,0 0 3px #0a1424}
 h1{font-size:44px;line-height:1.05;font-weight:900;letter-spacing:-.5px;margin:22px 0 4px}
 main>p{margin:0 0 30px;font-size:17px;color:#ffd15c}
 </style>
-<div class="foto"><img class="cat" src="perfil.jpg" width="900" height="900" alt="Gato laranja em chamas com o letreiro Mr. Claude"><svg class="touca ponta" viewBox="0 0 1080 1080" aria-hidden="true"><defs>
-<linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a55"/><stop offset=".5" stop-color="#d0142b"/><stop offset="1" stop-color="#7c0716"/></linearGradient>
-<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b50f23"/><stop offset="1" stop-color="#5e0511"/></linearGradient>
-<radialGradient id="gc" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#eef3f8"/><stop offset="1" stop-color="#a9b9cb"/></radialGradient></defs>
-<path d="M372 250C380 90 470-30 600-34c120-4 196 84 214 196-52-54-96-70-130-62 22 50 30 100 28 150z" fill="url(#ga)"/>
-<path d="M600-34c120-4 196 84 214 196-52-54-96-70-130-62-14-54-44-104-84-134z" fill="url(#gb)"/>
-<path d="M430 236c10-90 50-170 118-220M560 244c10-70 6-130-14-180M640 240c2-50-6-96-24-132" fill="none" stroke="#6d0614" stroke-opacity=".4" stroke-width="12" stroke-linecap="round"/>
-<circle cx="818" cy="186" r="50" fill="url(#gc)"/></svg><svg class="touca" viewBox="0 0 1080 1080" aria-hidden="true"><defs><radialGradient id="gd" cx=".4" cy=".25" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#eef3f8"/><stop offset="1" stop-color="#bccada"/></radialGradient></defs><circle cx="363" cy="223" r="30" fill="url(#gd)"/><circle cx="380" cy="222" r="30" fill="url(#gd)"/><circle cx="404" cy="246" r="34" fill="url(#gd)"/><circle cx="414" cy="237" r="29" fill="url(#gd)"/><circle cx="431" cy="223" r="28" fill="url(#gd)"/><circle cx="455" cy="247" r="34" fill="url(#gd)"/><circle cx="471" cy="226" r="29" fill="url(#gd)"/><circle cx="486" cy="243" r="35" fill="url(#gd)"/><circle cx="506" cy="223" r="32" fill="url(#gd)"/><circle cx="521" cy="236" r="28" fill="url(#gd)"/><circle cx="536" cy="223" r="35" fill="url(#gd)"/><circle cx="557" cy="238" r="29" fill="url(#gd)"/><circle cx="574" cy="238" r="35" fill="url(#gd)"/><circle cx="590" cy="236" r="30" fill="url(#gd)"/><circle cx="605" cy="234" r="28" fill="url(#gd)"/><circle cx="619" cy="246" r="26" fill="url(#gd)"/><circle cx="633" cy="240" r="29" fill="url(#gd)"/><circle cx="655" cy="235" r="29" fill="url(#gd)"/><circle cx="677" cy="226" r="30" fill="url(#gd)"/><circle cx="686" cy="240" r="29" fill="url(#gd)"/><circle cx="705" cy="244" r="29" fill="url(#gd)"/><circle cx="724" cy="249" r="27" fill="url(#gd)"/></svg></div>
+<p id="ano"><span id="falta"></span> <span id="ate">até 2027</span></p>
+<div class="foto"><img class="cat" src="perfil.jpg" width="900" height="900" alt="Gato laranja em chamas com o letreiro Mr. Claude"><svg class="touca" viewBox="0 0 1080 1080" aria-hidden="true"><defs>
+<linearGradient id="ha" x1="0" x2="1"><stop offset="0" stop-color="#a86a08"/><stop offset=".3" stop-color="#ffd75a"/><stop offset=".45" stop-color="#fff3b8"/><stop offset=".62" stop-color="#f5b021"/><stop offset="1" stop-color="#7d4704"/></linearGradient>
+<linearGradient id="hs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".38" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+<radialGradient id="hb" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffc93a"/><stop offset="1" stop-color="#9a5c05"/></radialGradient>
+<clipPath id="hc"><path d="M378 246 535-118 692 246Q535 304 378 246z"/></clipPath></defs>
+<g transform="rotate(7 535 246)"><g clip-path="url(#hc)"><path d="M340-140h400v460H340z" fill="url(#ha)"/>
+<path d="M340 40 740-60v52L340 92zM340 150 740 50v56L340 206zM340 262 740 162v56L340 318z" fill="#0b1533"/><path d="M340-140h400v460H340z" fill="url(#hs)"/></g>
+<circle cx="372" cy="247" r="19" fill="url(#hb)"/><circle cx="388" cy="254" r="20" fill="url(#hb)"/><circle cx="405" cy="259" r="20" fill="url(#hb)"/><circle cx="421" cy="257" r="17" fill="url(#hb)"/><circle cx="438" cy="270" r="18" fill="url(#hb)"/><circle cx="454" cy="274" r="16" fill="url(#hb)"/><circle cx="470" cy="273" r="16" fill="url(#hb)"/><circle cx="487" cy="277" r="18" fill="url(#hb)"/><circle cx="503" cy="273" r="16" fill="url(#hb)"/><circle cx="520" cy="277" r="20" fill="url(#hb)"/><circle cx="536" cy="283" r="16" fill="url(#hb)"/><circle cx="552" cy="283" r="16" fill="url(#hb)"/><circle cx="569" cy="280" r="16" fill="url(#hb)"/><circle cx="585" cy="271" r="19" fill="url(#hb)"/><circle cx="602" cy="271" r="16" fill="url(#hb)"/><circle cx="618" cy="275" r="19" fill="url(#hb)"/><circle cx="634" cy="264" r="20" fill="url(#hb)"/><circle cx="651" cy="262" r="18" fill="url(#hb)"/><circle cx="667" cy="254" r="20" fill="url(#hb)"/><circle cx="684" cy="253" r="20" fill="url(#hb)"/><circle cx="700" cy="250" r="16" fill="url(#hb)"/><g stroke="#ffd75a" stroke-width="9" stroke-linecap="round"><path d="M535-118 587 -118"/><path d="M535-118 581 -105"/><path d="M535-118 575 -92"/><path d="M535-118 565 -84"/><path d="M535-118 556 -72"/><path d="M535-118 543 -61"/><path d="M535-118 529 -74"/><path d="M535-118 511 -64"/><path d="M535-118 501 -79"/><path d="M535-118 492 -91"/><path d="M535-118 476 -101"/><path d="M535-118 480 -118"/><path d="M535-118 486 -132"/><path d="M535-118 489 -148"/><path d="M535-118 496 -163"/><path d="M535-118 516 -159"/><path d="M535-118 526 -183"/><path d="M535-118 541 -162"/><path d="M535-118 560 -173"/><path d="M535-118 576 -165"/><path d="M535-118 572 -142"/><path d="M535-118 594 -135"/></g><circle cx="535" cy="-118" r="22" fill="url(#hb)"/></g></svg></div>
 <h1>El Clipes</h1>
-<style>.foto{width:min(48%,182px)}h1{font-size:38px;margin:18px 0 32px}</style>
+<style>
+.foto{width:min(46%,172px);margin-top:46px;box-shadow:0 0 0 3px #ffd35a,0 0 50px #ffb33a80,0 14px 34px #000c}
+h1{font-size:38px;margin:16px 0 26px}
+h1+style+#ano,#ano{display:flex;justify-content:center;align-items:baseline;gap:6px;margin:0;font-size:15px;white-space:nowrap;font-weight:500;line-height:1.3;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000,0 0 2px #000}
+#ate{opacity:.8}
+#ano.feliz{font-size:24px;font-weight:900;line-height:1}#ano.feliz #ate{opacity:1}
+.fundo{background:#0a0d18}
+.fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+</style>
+
 <style>
 nav{display:grid;gap:18px;text-align:left}
 nav a{position:relative;display:flex;align-items:center;gap:14px;min-height:80px;padding:14px 14px;border-radius:22px;background:linear-gradient(160deg,#ff2b45b8,#d80a2ab0 55%,#a00020a8);color:#fff;text-decoration:none;box-shadow:0 12px 26px #0008,inset 0 -2px 0 #0003;transition:transform .15s}
@@ -80,11 +85,11 @@ footer{margin-top:22px;font-size:14px}
 </style>
 <nav aria-label="Links">
 <div class="grupo">
-<a class="vd" data-goatcounter-click="botao-kick" data-goatcounter-title="Clique: Kick" href="https://kick.com/elgatowin" target="_blank" rel="noopener"><img class="logo" src="kick.svg" width="52" height="52" alt="" style="background:#0b0e0f"><div><b>Assista o EL&nbsp;GATO ao vivo</b><span class="off">ELGATOWIN</span><span class="vivo" id="vivo-kick" hidden><i></i>AO VIVO AGORA</span></div><svg class="seta" viewBox="0 0 22 22" aria-hidden="true"><path d="m8 4 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="neve" viewBox="0 0 480 24" preserveAspectRatio="none" aria-hidden="true"><path d="M23 9 Q23 1 39 1 H462 Q472 1 472 9 q-8 9 -17 0 q-12 18 -24 0 q-12 6 -23 0 q-13 8 -26 0 q-12 15 -25 0 q-8 4 -16 0 q-14 6 -27 0 q-12 12 -25 0 q-8 12 -16 0 q-12 12 -25 0 q-10 14 -20 0 q-9 10 -18 0 q-11 15 -22 0 q-12 8 -25 0 q-12 14 -24 0 q-10 12 -21 0 q-17 4 -34 0 q-14 4 -27 0 q-15 8 -30 0 L23 9z" fill="#fff"/></svg></a>
+<a class="vd" data-goatcounter-click="botao-kick" data-goatcounter-title="Clique: Kick" href="https://kick.com/elgatowin" target="_blank" rel="noopener"><img class="logo" src="kick.svg" width="52" height="52" alt="" style="background:#0b0e0f"><div><b>Assista o EL&nbsp;GATO ao vivo</b><span class="off">ELGATOWIN</span><span class="vivo" id="vivo-kick" hidden><i></i>AO VIVO AGORA</span></div><svg class="seta" viewBox="0 0 22 22" aria-hidden="true"><path d="m8 4 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <p class="baixar">Não tem a Kick? <a id="kick-ios" data-goatcounter-click="baixar-app-store" data-goatcounter-title="Clique: baixar Kick na App Store" href="https://apps.apple.com/br/app/kick-streaming-ao-vivo/id6446202561" target="_blank" rel="noopener">App Store</a> <a id="kick-android" data-goatcounter-click="baixar-play-store" data-goatcounter-title="Clique: baixar Kick na Play Store" href="https://play.google.com/store/apps/details?id=com.kick.mobile&amp;hl=pt_BR" target="_blank" rel="noopener">Google Play</a></p>
 </div>
-<a data-goatcounter-click="botao-youtube" data-goatcounter-title="Clique: YouTube" href="https://www.youtube.com/@RodrigoF" target="_blank" rel="noopener"><img class="logo" src="youtube.svg" width="52" height="52" alt="" style="background:#fff"><div><b>Canal no YouTube</b><span class="off">EL&nbsp;GATO</span><small>Live só nas 3 primeiras horas. Depois, só na Kick.</small></div><svg class="seta" viewBox="0 0 22 22" aria-hidden="true"><path d="m8 4 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="neve" viewBox="0 0 480 24" preserveAspectRatio="none" aria-hidden="true"><path d="M30 9 Q30 1 46 1 H462 Q472 1 472 9 q-14 12 -27 0 q-12 18 -25 0 q-10 15 -19 0 q-11 14 -22 0 q-11 6 -22 0 q-8 4 -17 0 q-8 8 -17 0 q-10 18 -20 0 q-8 16 -17 0 q-16 18 -31 0 q-12 12 -23 0 q-8 6 -17 0 q-16 10 -32 0 q-14 9 -29 0 q-16 9 -31 0 q-12 15 -23 0 q-14 15 -29 0 q-8 9 -17 0 L30 9z" fill="#fff"/></svg></a>
-<a class="pub" data-goatcounter-click="botao-repique" data-goatcounter-title="Clique: Repique" href="https://repique.club/?ref=E8GVKNDZ" target="_blank" rel="noopener sponsored"><img class="logo rep" src="repique.png" alt="" style="background:#0e1a24"><div><b>Jogue contra o EL&nbsp;GATO quando ele estiver em live</b><span>Patrocinador do EL&nbsp;GATO, +18</span></div><svg class="seta" viewBox="0 0 22 22" aria-hidden="true"><path d="m8 4 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="neve" viewBox="0 0 480 24" preserveAspectRatio="none" aria-hidden="true"><path d="M37 9 Q37 1 53 1 H462 Q472 1 472 9 q-14 15 -29 0 q-12 14 -23 0 q-11 15 -22 0 q-11 4 -22 0 q-8 10 -17 0 q-12 9 -24 0 q-16 9 -32 0 q-12 14 -23 0 q-12 8 -24 0 q-13 4 -26 0 q-13 18 -26 0 q-10 18 -19 0 q-14 4 -28 0 q-16 14 -31 0 q-9 14 -18 0 q-11 18 -22 0 q-10 12 -21 0 L37 9z" fill="#fff"/></svg><i class="luzinha"></i></a>
+<a data-goatcounter-click="botao-youtube" data-goatcounter-title="Clique: YouTube" href="https://www.youtube.com/@RodrigoF" target="_blank" rel="noopener"><img class="logo" src="youtube.svg" width="52" height="52" alt="" style="background:#fff"><div><b>Canal no YouTube</b><span class="off">EL&nbsp;GATO</span><small>Live só nas 3 primeiras horas. Depois, só na Kick.</small></div><svg class="seta" viewBox="0 0 22 22" aria-hidden="true"><path d="m8 4 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="pub" data-goatcounter-click="botao-repique" data-goatcounter-title="Clique: Repique" href="https://repique.club/?ref=E8GVKNDZ" target="_blank" rel="noopener sponsored"><img class="logo rep" src="repique.png" alt="" style="background:#0e1a24"><div><b>Jogue contra o EL&nbsp;GATO quando ele estiver em live</b><span>Patrocinador do EL&nbsp;GATO, +18</span></div><svg class="seta" viewBox="0 0 22 22" aria-hidden="true"><path d="m8 4 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="luzinha"></i></a>
 </nav>
 <footer>Página de fã, não oficial</footer>
 <style>nav a{padding-top:20px}nav a b{text-wrap:balance}nav .pub b{font-size:17px}nav .seta{width:18px;margin-left:-6px}nav a{box-shadow:0 10px 30px #ff1f3d59,inset 0 0 0 1px #ffffff38}
@@ -105,27 +110,19 @@ nav .baixar{margin:6px 0 -6px;text-align:center;font-size:14px;color:#fff;text-s
 nav .baixar a{display:inline-block;min-height:0;padding:9px 4px;border-radius:8px;background:none;box-shadow:none;color:#7dffab;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 nav .baixar a[hidden]{display:none}
 </style>
+<style>
+nav a{padding-top:14px;box-shadow:inset 0 0 0 1.5px #ffd97099,0 10px 26px #0009}
+nav a:not(.pub){background:linear-gradient(160deg,#e51c3bbf,#a30322c7)}nav a.vd{background:linear-gradient(160deg,#08a653bf,#045c33c7)}
+nav .pub{box-shadow:inset 0 0 0 1.5px #fff2b8cc,0 10px 30px #ffae0059}
+nav .baixar a{box-shadow:none;background:none}
+main{min-height:calc(100dvh / .9);display:flex;flex-direction:column;padding-bottom:20px}main>.foto{flex:none;margin-left:auto;margin-right:auto}footer{margin-top:auto;padding-top:20px}
+</style>
 </main>
 <script>{
 // No celular, mostra so a loja certa; no computador, mostra as duas
 const u=navigator.userAgent,and=/Android/i.test(u),ios=/iPhone|iPad|iPod/i.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1);
 const a=document.getElementById('kick-ios'),b=document.getElementById('kick-android');
 if(and){a.hidden=true;b.textContent='Baixe o app aqui'}else if(ios){b.hidden=true;a.textContent='Baixe o app aqui'}
-}</script>
-<style>
-body{position:relative}
-#neve{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-#neve i{position:absolute;top:-30px;animation:cai linear infinite;will-change:transform}
-#neve b{display:block;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff 25%,#fff0 70%);animation:balanca 3.5s ease-in-out infinite alternate;will-change:transform}
-@keyframes cai{to{transform:translate3d(0,calc(100vh + 60px),0)}}
-@keyframes balanca{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
-@media (prefers-reduced-motion:reduce){#neve i{top:var(--y)}}
-</style>
-<div id="neve" aria-hidden="true"></div>
-<script>{
-const R=(a,b)=>a+Math.random()*(b-a);
-document.getElementById('neve').innerHTML=Array.from({length:46},(_,i)=>{const p=i%9==0,w=p?R(14,24):R(3,8),d=p?R(5,8):R(8,17);
-return `<i style="left:${R(0,100)}%;width:${w}px;--y:${R(0,100)}%;opacity:${p?R(.25,.45):R(.55,.95)};animation-duration:${d}s;animation-delay:-${R(0,d)}s"><b style="animation-delay:-${R(0,7)}s"></b></i>`}).join('');
 }</script>
 <script>{
 // Mostra "AO VIVO AGORA" no botao da Kick. Sem resposta segura, nao mostra nada.
@@ -134,6 +131,19 @@ const json=async u=>{const r=await fetch(u,{cache:'no-store',credentials:'omit',
 const kick=()=>json('https://kick.com/api/v2/channels/elgatowin').then(d=>!!d.livestream&&d.livestream.is_live===true);
 const ver=()=>{if(document.hidden)return;kick().catch(()=>false).then(v=>mostra('kick',v));};
 ver();setInterval(ver,60000);document.addEventListener('visibilitychange',ver);
+}</script>
+<script>{
+// video de fundo em 60 quadros por segundo; se o celular bloquear o inicio automatico, comeca no primeiro toque
+const $=i=>document.getElementById(i),v=$('ceu');v.muted=true;
+const toca=()=>{if(!document.hidden&&v.paused)v.play().catch(()=>{})};
+toca();document.addEventListener('visibilitychange',toca);addEventListener('touchend',toca,{passive:true});addEventListener('click',toca);
+// contagem discreta ate a virada, no horario do celular da pessoa
+const ano=$('ano'),fal=$('falta'),ate=$('ate'),alvo=new Date(new Date().getFullYear()+1,0,1),nome=alvo.getFullYear();
+const feliz=a=>{fal.textContent='';ate.textContent='Feliz '+a;ano.className='feliz'};
+const conta=()=>{const n=new Date(),f=Math.floor((alvo-n)/1000);if(n.getMonth()===0&&n.getDate()<16)return feliz(n.getFullYear());if(f<=0)return feliz(nome);
+ const z=x=>String(Math.floor(x)).padStart(2,'0'),d=Math.floor(f/86400),t=(d?d+(d>1?' dias ':' dia '):'')+z(f/3600%24)+'h '+z(f/60%60)+'min '+z(f%60)+'s';
+ if(fal.textContent!==t)fal.textContent=t;ate.textContent='até '+nome};
+conta();setInterval(conta,250);
 }</script>
 <script data-goatcounter="https://victorelclipes.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
