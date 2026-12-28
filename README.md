@@ -1,3 +1,3 @@
 # El Clipes
 
-Página de links do El Clipes. O robô em `.github/workflows/live.yml` confere se há live no YouTube.
+Página de links do El Clipes. Depois de mexer nos scripts do `index.html`, rode `python3 csp.py`.

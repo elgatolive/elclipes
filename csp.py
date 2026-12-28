@@ -6,7 +6,7 @@ h = " ".join("'sha256-%s'" % base64.b64encode(hashlib.sha256(x.encode()).digest(
 csp = ("default-src 'none'; script-src " + h + " https://gc.zgo.at/count.v5.js; "
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
        "img-src 'self' https://victorelclipes.goatcounter.com; "
-       "connect-src 'self' https://kick.com/api/ https://raw.githubusercontent.com/elgatolive/ https://victorelclipes.goatcounter.com; "
+       "connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; "
        "base-uri 'none'; form-action 'none'")
 tag = '<meta http-equiv="Content-Security-Policy" content="%s">' % csp
 s = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n', "", s)
