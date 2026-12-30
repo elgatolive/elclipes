@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-OLJgCt6dCKM7tWgzJTjv9MjNhh0I5GnCQSJxNXJTMF0=' 'sha256-7VwDeGLl7nLMvs6y3M2ZqpUZkWUBWk/tSBKpyOlqL3o=' https://gc.zgo.at/count.v5.js; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-OLJgCt6dCKM7tWgzJTjv9MjNhh0I5GnCQSJxNXJTMF0=' 'sha256-dfJaCw4rRq6Z215OaF1DYJ3FKeZZNvy8aL37oLVhvK0=' https://gc.zgo.at/count.v5.js; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Clipes links</title>
 <meta name="description" content="Lives na Kick e no YouTube.">
@@ -30,7 +30,7 @@ main{max-width:480px;margin:auto;padding:20px 16px 40px;text-align:center;positi
 .fundo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 h1,main>p,footer{text-shadow:0 2px 10px #0a1424,0 0 3px #0a1424}
 </style>
-<div class="fundo" aria-hidden="true"><video id="ceu" src="fogos.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video></div>
+<div class="fundo" aria-hidden="true"><video id="ceu" src="fogos.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
 <main>
 <style>
 .lights{position:absolute;z-index:1;top:0;left:0;width:100%;height:120px;pointer-events:none;background:url(luz-base.webp) 50% 0/430px 120px repeat-x}
@@ -62,6 +62,9 @@ h1+style+#ano,#ano{display:flex;justify-content:center;align-items:baseline;gap:
 #ate{opacity:.8}
 #ano.feliz{font-size:24px;font-weight:900;line-height:1}#ano.feliz #ate{opacity:1}
 .fundo{background:#0a0d18}
+.fundo,.fundo *{pointer-events:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;touch-action:none}
+.fundo video::-webkit-media-controls,.fundo video::-webkit-media-controls-panel,.fundo video::-webkit-media-controls-start-playback-button,.fundo video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
+html{overscroll-behavior:none}
 .fundo video,.fundo .ceu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 </style>
 
@@ -137,7 +140,7 @@ ver();setInterval(ver,60000);document.addEventListener('visibilitychange',ver);
 // nesse caso o mesmo video entra como imagem animada, que o iPhone toca sozinho.
 const $=i=>document.getElementById(i),v=$('ceu');v.muted=true;v.defaultMuted=true;v.setAttribute('webkit-playsinline','');
 let img=null,leve=false,andou=false,ult=-1,parado=0;
-const comoImagem=()=>{if(img||andou)return;img=new Image();img.alt='';img.className='ceu';img.onerror=()=>{img.remove()};img.src='fogos-leve.mp4';v.parentNode.appendChild(img)};
+const comoImagem=()=>{if(img||andou)return;img=new Image();img.alt='';img.className='ceu';img.draggable=false;img.onerror=()=>{img.remove()};img.src='fogos-leve.mp4';v.parentNode.appendChild(img)};
 const toca=()=>{if(document.hidden)return;const p=v.play();if(p)p.catch(e=>{if(e&&e.name==='NotAllowedError')comoImagem()})};
 const maisLeve=()=>{if(leve)return;leve=true;v.src='fogos-leve.mp4';v.load();toca()};
 v.addEventListener('timeupdate',()=>{if(v.currentTime>.15&&!v.paused){andou=true;if(img){img.remove();img=null}}});
