@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-OLJgCt6dCKM7tWgzJTjv9MjNhh0I5GnCQSJxNXJTMF0=' 'sha256-dfJaCw4rRq6Z215OaF1DYJ3FKeZZNvy8aL37oLVhvK0=' https://gc.zgo.at/count.v5.js; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-OLJgCt6dCKM7tWgzJTjv9MjNhh0I5GnCQSJxNXJTMF0=' 'sha256-nfp9+Z7Pt96KsfH3qki50oZdcfZTHjQVj0HAYewaJUY=' https://gc.zgo.at/count.v5.js; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Clipes links</title>
 <meta name="description" content="Lives na Kick e no YouTube.">
@@ -31,6 +31,7 @@ main{max-width:480px;margin:auto;padding:20px 16px 40px;text-align:center;positi
 h1,main>p,footer{text-shadow:0 2px 10px #0a1424,0 0 3px #0a1424}
 </style>
 <div class="fundo" aria-hidden="true"><video id="ceu" src="fogos.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
+<div class="escudo" aria-hidden="true"></div>
 <main>
 <style>
 .lights{position:absolute;z-index:1;top:0;left:0;width:100%;height:120px;pointer-events:none;background:url(luz-base.webp) 50% 0/430px 120px repeat-x}
@@ -64,7 +65,8 @@ h1+style+#ano,#ano{display:flex;justify-content:center;align-items:baseline;gap:
 .fundo{background:#0a0d18}
 .fundo,.fundo *{pointer-events:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;touch-action:none}
 .fundo video::-webkit-media-controls,.fundo video::-webkit-media-controls-panel,.fundo video::-webkit-media-controls-start-playback-button,.fundo video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
-html{overscroll-behavior:none}
+html{overscroll-behavior:none}html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.escudo{position:fixed;inset:0;z-index:0;background:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .fundo video,.fundo .ceu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 </style>
 
@@ -171,7 +173,11 @@ const maisLeve=()=>{if(leve)return;leve=true;v.src='fogos-leve.mp4';v.load();toc
 v.addEventListener('timeupdate',()=>{if(v.currentTime>.15&&!v.paused){andou=true;if(img){img.remove();img=null}}});
 toca();v.addEventListener('canplay',()=>{if(v.paused)toca()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){parado=0;toca()}});addEventListener('pageshow',toca);
-for(const e of ['touchend','click'])addEventListener(e,()=>{if(v.paused)toca()},{passive:true});
+// o toque so serve para iniciar o video uma vez, se o celular tiver bloqueado; depois disso o fundo ignora tudo
+for(const e of ['touchend','click'])addEventListener(e,()=>{if(!andou&&v.paused)toca()},{passive:true});
+for(const e of ['contextmenu','dragstart','selectstart'])document.addEventListener(e,x=>{if(!x.target.closest||!x.target.closest('a'))x.preventDefault()});
+// quando tudo cabe na tela, arrastar o dedo nao puxa a pagina nem o fundo
+document.addEventListener('touchmove',e=>{if(e.touches.length<2&&document.documentElement.scrollHeight<=innerHeight+2&&e.cancelable)e.preventDefault()},{passive:false});
 // vigia: se em alguns segundos nada se mexer, troca pelo arquivo leve; se ainda assim nao tocar, usa a imagem animada
 setInterval(()=>{if(document.hidden)return;if(v.currentTime!==ult){ult=v.currentTime;parado=0;return}
  parado++;if(parado===3){if(leve){andou=false;comoImagem()}else maisLeve()}else if(parado===7){andou=false;comoImagem()}else if(v.paused)toca()},1000);
