@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-OLJgCt6dCKM7tWgzJTjv9MjNhh0I5GnCQSJxNXJTMF0=' 'sha256-nfp9+Z7Pt96KsfH3qki50oZdcfZTHjQVj0HAYewaJUY=' https://gc.zgo.at/count.v5.js; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AG/CDWWxobGAWYXE1XzhZVoFkl/wcQ2lyekxZqat8Ic=' 'sha256-OLJgCt6dCKM7tWgzJTjv9MjNhh0I5GnCQSJxNXJTMF0=' 'sha256-P083XC+42SzTXCTmCLHgzj4Q0OVzkk65J9T0AqKGH9I=' https://gc.zgo.at/count.v5.js; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://victorelclipes.goatcounter.com; connect-src 'self' https://kick.com/api/ https://victorelclipes.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Clipes links</title>
 <meta name="description" content="Lives na Kick e no YouTube.">
@@ -30,7 +30,7 @@ main{max-width:480px;margin:auto;padding:20px 16px 40px;text-align:center;positi
 .fundo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 h1,main>p,footer{text-shadow:0 2px 10px #0a1424,0 0 3px #0a1424}
 </style>
-<div class="fundo" aria-hidden="true"><video id="ceu" src="fogos.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
+<div class="fundo" aria-hidden="true"></div>
 <div class="escudo" aria-hidden="true"></div>
 <main>
 <style>
@@ -62,7 +62,7 @@ h1{font-size:38px;margin:16px 0 26px}
 h1+style+#ano,#ano{display:flex;justify-content:center;align-items:baseline;gap:6px;margin:0;font-size:15px;white-space:nowrap;font-weight:500;line-height:1.3;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000,0 0 2px #000}
 #ate{opacity:.8}
 #ano.feliz{font-size:24px;font-weight:900;line-height:1}#ano.feliz #ate{opacity:1}
-.fundo{background:#0a0d18}
+.fundo{background:#0a0d18 url(poster.jpg) 50% 100%/cover no-repeat}
 .fundo,.fundo *{pointer-events:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;touch-action:none}
 .fundo video::-webkit-media-controls,.fundo video::-webkit-media-controls-panel,.fundo video::-webkit-media-controls-start-playback-button,.fundo video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
 html{overscroll-behavior:none}html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -163,24 +163,31 @@ const ver=()=>{if(document.hidden)return;kick().catch(()=>false).then(v=>mostra(
 ver();setInterval(ver,60000);document.addEventListener('visibilitychange',ver);
 }</script>
 <script>{
-// Video de fundo. Alguns navegadores (dentro do TikTok, Modo Pouca Energia) bloqueiam o inicio automatico:
-// nesse caso o mesmo video entra como imagem animada, que o iPhone toca sozinho.
-const $=i=>document.getElementById(i),v=$('ceu');v.muted=true;v.defaultMuted=true;v.setAttribute('webkit-playsinline','');
-let img=null,leve=false,andou=false,ult=-1,parado=0;
-const comoImagem=()=>{if(img||andou)return;img=new Image();img.alt='';img.className='ceu';img.draggable=false;img.onerror=()=>{img.remove()};img.src='fogos-leve.mp4';v.parentNode.appendChild(img)};
-const toca=()=>{if(document.hidden)return;const p=v.play();if(p)p.catch(e=>{if(e&&e.name==='NotAllowedError')comoImagem()})};
-const maisLeve=()=>{if(leve)return;leve=true;v.src='fogos-leve.mp4';v.load();toca()};
-v.addEventListener('timeupdate',()=>{if(v.currentTime>.15&&!v.paused){andou=true;if(img){img.remove();img=null}}});
-toca();v.addEventListener('canplay',()=>{if(v.paused)toca()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){parado=0;toca()}});addEventListener('pageshow',toca);
-// o toque so serve para iniciar o video uma vez, se o celular tiver bloqueado; depois disso o fundo ignora tudo
-for(const e of ['touchend','click'])addEventListener(e,()=>{if(!andou&&v.paused)toca()},{passive:true});
+// Fundo animado. O navegador de dentro do TikTok (e de outros apps no iPhone) so toca <video> em tela cheia,
+// entao ali nao existe <video> na pagina: o mesmo arquivo entra como imagem animada, que nao abre nem responde a toque.
+// Regra: nunca chamar play() por causa de um toque.
+const $=i=>document.getElementById(i),fundo=document.querySelector('.fundo'),ua=navigator.userAgent;
+const ios=/iPhone|iPad|iPod/i.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);
+const emApp=/musical_ly|tiktok|trill|bytedance|bytelocale|aweme|instagram|fbav|fban|fb_iab|snapchat|twitter|line\//i.test(ua);
+const semEmbutido=ios&&!matchMedia('(-webkit-video-playable-inline)').matches;
+let v=null,img=null,vigia=0;
+const tiraVideo=()=>{clearInterval(vigia);if(!v)return;const x=v;v=null;try{x.pause();x.removeAttribute('src');x.load()}catch(e){}x.remove()};
+const comoImagem=()=>{tiraVideo();if(img)return;img=new Image();img.alt='';img.className='ceu';img.draggable=false;img.onerror=()=>img.remove();img.src='fogos-leve.mp4';fundo.appendChild(img)};
+const comoVideo=()=>{v=document.createElement('video');v.id='ceu';
+ for(const a of ['muted','loop','playsinline','webkit-playsinline','disablepictureinpicture','disableremoteplayback'])v.setAttribute(a,'');
+ v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=false;v.tabIndex=-1;v.preload='auto';v.src='fogos.mp4';fundo.appendChild(v);
+ // se algum navegador tentar abrir em tela cheia, fecha e troca pela imagem
+ v.addEventListener('webkitbeginfullscreen',e=>{try{e.target.webkitExitFullscreen()}catch(x){}comoImagem()});
+ const toca=()=>{if(!v||document.hidden)return;const p=v.play();if(p)p.catch(e=>{if(e&&e.name==='NotAllowedError')comoImagem()})};
+ toca();document.addEventListener('visibilitychange',()=>{if(!document.hidden){parado=0;toca()}});addEventListener('pageshow',toca);
+ // vigia: 3 s sem andar, usa o arquivo leve; 7 s, usa a imagem animada
+ let ult=-1,parado=0,leve=false;
+ vigia=setInterval(()=>{if(!v||document.hidden)return;if(v.currentTime!==ult){ult=v.currentTime;parado=0;return}
+  parado++;if(parado===3&&!leve){leve=true;v.src='fogos-leve.mp4';v.load();toca()}else if(parado>=7||(leve&&parado===4&&v.readyState>2))comoImagem()},1000)};
+if((ios&&emApp)||semEmbutido)comoImagem();else comoVideo();
 for(const e of ['contextmenu','dragstart','selectstart'])document.addEventListener(e,x=>{if(!x.target.closest||!x.target.closest('a'))x.preventDefault()});
 // quando tudo cabe na tela, arrastar o dedo nao puxa a pagina nem o fundo
 document.addEventListener('touchmove',e=>{if(e.touches.length<2&&document.documentElement.scrollHeight<=innerHeight+2&&e.cancelable)e.preventDefault()},{passive:false});
-// vigia: se em alguns segundos nada se mexer, troca pelo arquivo leve; se ainda assim nao tocar, usa a imagem animada
-setInterval(()=>{if(document.hidden)return;if(v.currentTime!==ult){ult=v.currentTime;parado=0;return}
- parado++;if(parado===3){if(leve){andou=false;comoImagem()}else maisLeve()}else if(parado===7){andou=false;comoImagem()}else if(v.paused)toca()},1000);
 // contagem discreta ate a virada, no horario do celular da pessoa
 const ano=$('ano'),fal=$('falta'),ate=$('ate'),alvo=new Date(new Date().getFullYear()+1,0,1),nome=alvo.getFullYear();
 const feliz=a=>{fal.textContent='';ate.textContent='Feliz '+a;ano.className='feliz'};
